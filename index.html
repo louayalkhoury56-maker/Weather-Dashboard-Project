@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Premium Weather Dashboard - Real-time weather information with a modern glass UI." />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="dashboard" role="main">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+      <h1>Weather Dashboard</h1>
+      <p>Real-time weather, beautifully presented</p>
+    </header>
+
+    <!-- Search Section as Form -->
+    <form id="searchForm" class="glass-card search-section" aria-label="Search for a city">
+      <div class="search-wrapper">
+        <label for="cityInput" class="search-label">Enter city name</label>
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search for a city..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+      <button type="submit" id="searchBtn" aria-label="Search weather">
+        <svg class="search-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197M15.803 15.803A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+      </button>
+    </form>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display:none;">
+      <div class="spinner"></div>
+      <p>جاري جلب بيانات الطقس...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" role="alert" class="message-box error-box" style="display:none;">
+      City not found. Please try again.
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" role="status" class="message-box success-box" style="display:none;">
+      تم تحديث بيانات الطقس بنجاح ✓
+    </div>
+
+    <!-- Search History -->
+    <div id="searchHistoryContainer" class="search-history-container" style="display:none;">
+      <p class="history-label">آخر عمليات بحث:</p>
+      <div id="searchHistory" class="search-history-list"></div>
+    </div>
+
+    <!-- Main Weather Card -->
+    <article class="glass-card weather-card" aria-label="Current weather information">
+
+      <!-- Location & Date -->
+      <div class="weather-location">
+        <div class="location-header">
+          <div>
+            <h2 id="cityName">City Name</h2>
+            <span id="currentDate">Date</span>
+          </div>
+          <button id="tempUnitToggle" type="button" class="temp-toggle-btn" aria-label="Toggle temperature unit" title="تحويل الوحدة">°C/°F</button>
+        </div>
+      </div>
+
+      <!-- Weather Icon -->
+      <div class="weather-icon-wrapper">
+        <img
+          id="weatherIcon"
+          src=""
+          alt="Weather Icon"
+        />
+      </div>
+
+      <!-- Temperature & Description -->
+      <div class="weather-temp">
+        <span id="temperature">0°C</span>
+      </div>
+      <p id="description">Description</p>
+
+      <!-- Divider -->
+      <hr class="weather-divider" />
+
+      <!-- Detail Cards Grid -->
+      <div class="details-grid">
+
+        <!-- Humidity -->
+        <div class="detail-card">
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">0%</span>
+        </div>
+
+        <!-- Wind Speed -->
+        <div class="detail-card">
+          <span class="detail-label">Wind Speed</span>
+          <span class="detail-value" id="windSpeed">0 km/h</span>
+        </div>
+
+        <!-- Feels Like -->
+        <div class="detail-card">
+          <span class="detail-label">Feels Like</span>
+          <span class="detail-value" id="feelsLike">0°C</span>
+        </div>
+
+        <!-- Pressure -->
+        <div class="detail-card">
+          <span class="detail-label">Pressure</span>
+          <span class="detail-value" id="pressure">0 hPa</span>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>Powered by OpenWeatherMap</p>
+    </footer>
+
+  </main>
+
+  <!-- Script file -->
+  <script src="main.js"></script>
+</body>
+</html>
